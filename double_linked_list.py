@@ -92,4 +92,34 @@ class SonOfLinkedList(LinkedList):
         print(f'Вставлен узел с данными {data} на позицию {index}')
         return True
 
+    def remove_node_index(self, index):
+
+        if self.head is None:
+            print('Список пуст.')
+            return False
+
+        if index < 0:
+            print('Индекс не может быть отрицательным.')
+            return False
+
+        if index == 0:
+            return self.remove_from_head()
+
+        current_node = self.head
+        current_index = 0
+        while current_node is not None and current_node < index:
+            current_node = current_node.next_node
+            current_index += 1
+        if current_node is None:
+            print(f'Индекс {index} вышел за пределы списка.')
+            return False
+        if current_node == self.tail:
+            return self.remove_from_tail()
+        prev_nove = current_node.prev_node
+        next_node = current_node.next_node
+        prev_nove.next_node = next_node
+        next_node.prev_node = prev_nove
+        print(f'Удален узел с данными {current_node.data} с позиции {index}.')
+        return current_node.data
+
 
