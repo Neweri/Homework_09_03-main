@@ -122,4 +122,28 @@ class SonOfLinkedList(LinkedList):
         print(f'Удален узел с данными {current_node.data} с позиции {index}.')
         return current_node.data
 
+    def remove_node_data(self, data):
+        if self.head is None:
+            print('Список пуст.')
+            return None
+
+        current_node = self.head
+        index = 0
+        while current_node is not None:
+            if current_node.data == data:
+                if current_node == self.head:
+                    return self.remove_from_head()
+                elif current_node == self.tail:
+                    return self.remove_from_tail()
+                else:
+                    prev_node = current_node.prev_node
+                    next_node = current_node.next_node
+                    prev_node.next_node = next_node
+                    next_node.prev_node = prev_node
+                    print(f'Удален узел с данными {data} под индексом {index}')
+                    return current_node.data
+            current_node = current_node.next_node
+            index += 1
+        print(f'Узел с данными {data}, не найден.')
+        return None
 
