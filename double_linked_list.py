@@ -107,7 +107,7 @@ class SonOfLinkedList(LinkedList):
 
         current_node = self.head
         current_index = 0
-        while current_node is not None and current_node < index:
+        while current_node is not None and current_index < index:
             current_node = current_node.next_node
             current_index += 1
         if current_node is None:
@@ -188,3 +188,31 @@ class SonOfLinkedList(LinkedList):
         else:
             print('Неверно выбрано направление.')
             return False
+
+
+if __name__ == '__main__':
+    dll = SonOfLinkedList()
+    dll.insert_at_tail(10)
+    dll.insert_at_tail(20)
+    dll.insert_at_tail(30)
+    dll.insert_at_tail(40)
+    dll.insert_at_tail(50)
+
+    dll.print_ll_from_head()
+    dll.print_ll_from_tail()
+
+    dll.len_ll()
+
+    dll.insert_at_index(25, 2)
+    dll.print_ll_from_head()
+    dll.contains_from_head(30)
+    dll.contains_from_tail(30)
+    dll.contains_from(25, '1')
+    dll.contains_from(50, '2')
+
+    dll.remove_node_index(2)
+    dll.insert_at_head(5)
+    dll.remove_node_data(5)
+    dll.print_ll_from_head()
+
+    dll.len_ll()
