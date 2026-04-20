@@ -53,4 +53,17 @@ class LinkedList:
             current_node = current_node.next_node
         print("Список выведен с начала")
 
+class SonOfLinkedList(LinkedList):
+
+    def print_ll_from_tail(self):
+        if self.head:
+            current_node = self.tail
+            while current_node is not None:
+                print(current_node.data)
+                current_node = current_node.prev_node
+            print('Список выведен с конца.')
+        else:
+            print('Список пуст.')
+
+
 
