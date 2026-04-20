@@ -147,3 +147,44 @@ class SonOfLinkedList(LinkedList):
         print(f'Узел с данными {data}, не найден.')
         return None
 
+    def len_ll(self):
+        current_node = self.head
+        ll = 0
+        while current_node is not None:
+            ll += 1
+            current_node = current_node.next_node
+        print(f'Длина списка: {ll}.')
+        return ll
+
+    def contains_from_head(self, data):
+        current_node = self.head
+        index = 0
+        while current_node is not None:
+            if current_node.data == data:
+                print(f'Элемент {data} был найден с головы под индексом {index}')
+                return True
+            current_node = current_node.next_node
+            index += 1
+        print(f'Элемент {data} не найден при поиске с головы.')
+        return False
+
+    def contains_from_tail(self, data):
+        current_node = self.tail
+        index = self.len_ll() - 1
+        while current_node is not None:
+            if current_node.data == data:
+                print(f'Элемент {data} был найден с хвоста под индексом {index}')
+                return True
+            current_node = current_node.prev_node
+            index -= 1
+        print(f'Элемент {data} не найден при поиске с хвоста.')
+        return False
+
+    def contains_from(self, data, direction='1'):
+        if direction == '1':
+            return self.contains_from_head(data)
+        elif direction == '2':
+            return self.contains_from_tail(data)
+        else:
+            print('Неверно выбрано направление.')
+            return False
