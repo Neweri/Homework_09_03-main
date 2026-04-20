@@ -66,4 +66,30 @@ class SonOfLinkedList(LinkedList):
             print('Список пуст.')
 
 
+    def insert_at_index(self, data, index):
+
+        if index < 0:
+            print('Индекс не может быть отрицательным.')
+            return False
+
+        if index == 0:
+            self.insert_at_head(data)
+
+        current_node = self.head
+        current_index = 0
+        while current_node is not None and current_index < index:
+            current_node = current_node.next_node
+            current_index += 1
+        if current_node is None:
+            self.insert_at_tail(data)
+            return True
+        new_node = Node(data)
+        prev_node = current_node.prev_node
+        prev_node.next_node = new_node
+        new_node.prev_node = prev_node
+        new_node.next_node = current_node
+        current_node.prev_node = new_node
+        print(f'Вставлен узел с данными {data} на позицию {index}')
+        return True
+
 
